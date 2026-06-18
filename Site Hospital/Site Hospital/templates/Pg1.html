@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Pg1.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <button class="seta">➜</button>
+    <h1 class="titulo">Atendimento</h1>
+</header>
+
+<main class="conteudo">
+
+    <section class="consulta">
+
+        <h2 class="titulo-consulta">
+            Informe o código do seu atendimento
+        </h2>
+
+        <input class="campo-codigo" type="text" placeholder="Código">
+
+        <button class="botao">Consultar</button>
+
+    </section>
+
+</main>
+
+<footer class="rodape">
+
+    <img class="foto"
+         src="{{ url_for('static', filename='imagens/Atendimento.png') }}"
+         alt="Atendimento">
+
+    <div class="texto-area">
+        <h2>Seu atendimento, etapa por etapa.</h2>
+        <p class="texto">
+            Consulte seu código e acompanhe o andamento do atendimento.
+        </p>
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/Pg1.js') }}"></script>
+
+</body>
+</html>

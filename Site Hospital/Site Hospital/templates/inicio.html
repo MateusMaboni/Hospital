@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Hospitalar</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <h1 class="titulo">Sistema Hospitalar</h1>
+</header>
+
+<main class="conteudo">
+
+    <section class="escolha">
+
+        <h2>Selecione seu perfil</h2>
+
+        <button
+            class="botao paciente"
+            onclick="window.location.href='/cadastro'">
+
+            Sou Paciente
+
+        </button>
+
+        <button
+            class="botao medico"
+            onclick="window.location.href='/login-medico'">
+
+            Sou Médico
+
+        </button>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    background-color: #008000;
+    color: white;
+    min-height: 18vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.titulo {
+    font-size: 2.8rem;
+    font-family: Impact, sans-serif;
+}
+
+.seta {
+    position: absolute;
+    left: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+.conteudo {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* PAINEL */
+.painel {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.painel h2 {
+    text-align: center;
+    color: #008000;
+    margin-bottom: 10px;
+}
+
+/* INPUTS */
+.painel input,
+.painel select,
+.painel textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #008000;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+/* TEXTAREA */
+.painel textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* LABEL */
+.label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #008000;
+}
+
+/* TEXTO */
+.texto-auto {
+    font-size: 0.85rem;
+    color: gray;
+    text-align: center;
+}
+
+/* BOTÃO PRINCIPAL */
+.btn-principal {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #008000;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-principal:hover {
+    transform: translateY(-1px);
+}
+
+/* BOTÃO SECUNDÁRIO */
+.btn-secundario {
+    padding: 10px;
+    border: 2px solid #008000;
+    background: transparent;
+    color: #008000;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-secundario:hover {
+    background: #008000;
+    color: white;
+}
+
+/* BOX CRIAR */
+.box-criar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 2px dashed #008000;
+    border-radius: 12px;
+}
+
+/* DIVISÃO ENTRE ÁREAS */
+hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 2px solid #dcdcdc;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+
+    .titulo {
+        font-size: 2rem;
+    }
+
+    .painel {
+        padding: 25px;
+    }
+}

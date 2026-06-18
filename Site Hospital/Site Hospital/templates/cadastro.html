@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Paciente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <button class="seta" onclick="window.location.href='/'">➜</button>
+    <h1 class="titulo">Cadastro</h1>
+</header>
+
+<main class="conteudo">
+
+    <section class="formulario">
+
+        <h2>Novo Atendimento</h2>
+
+        <input type="text" id="nome" placeholder="Nome completo">
+
+        <input type="text" id="cpf" placeholder="CPF">
+
+        <button id="gerar">
+            Gerar Atendimento
+        </button>
+
+        <button type="button" id="btn-codigo">
+            Já tenho um código
+        </button>
+
+        <div id="resultado" style="display:none; margin-top:20px;"></div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/cadastro.js') }}"></script>
+
+</body>
+</html>

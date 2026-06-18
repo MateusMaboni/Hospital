@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7f9;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background-color: #008000;
+    color: white;
+
+    min-height: 18vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+    font-size: 4rem;
+    font-family: Impact, sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* SETA */
+
+.seta {
+    position: absolute;
+    left: 30px;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 3rem;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.seta:hover {
+    transform: translateX(-5px);
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding-top: 80px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.formulario h2 {
+    text-align: center;
+    color: #008000;
+}
+
+/* INPUTS */
+
+.formulario input {
+    width: 350px;
+    height: 55px;
+
+    border: 3px solid #008000;
+    border-radius: 999px;
+
+    text-align: center;
+
+    font-size: 1.2rem;
+
+    outline: none;
+}
+
+/* BOTÃO */
+
+.formulario button {
+    width: 200px;
+    height: 55px;
+
+    border: none;
+    border-radius: 999px;
+
+    background-color: #008000;
+    color: white;
+
+    font-size: 1.2rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    align-self: center;
+
+    transition: 0.3s;
+}
+
+.formulario button:hover {
+    transform: scale(1.05);
+}

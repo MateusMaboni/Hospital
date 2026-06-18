@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Médico</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_medico.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+
+    <button class="seta" onclick="history.back()">➜</button>
+
+    <h1 class="titulo">Área Médica</h1>
+
+</header>
+
+<main class="conteudo">
+
+    <section class="formulario">
+
+        <h2>Login do Médico</h2>
+
+        <input type="text" id="crm" placeholder="CRM">
+
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="entrar()">
+            Entrar
+        </button>
+
+    </section>
+
+</main>
+
+<script>
+
+async function entrar() {
+
+    const crm = document.getElementById("crm").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+
+    if (!crm || !senha) {
+        alert("Preencha todos os campos");
+        return;
+    }
+
+    try {
+
+        const resposta = await fetch("/login-medico", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: `crm=${encodeURIComponent(crm)}&senha=${encodeURIComponent(senha)}`
+        });
+
+        const data = await resposta.json();
+
+        if (data.ok) {
+            window.location.href = "/painel-medico";
+        } else {
+            alert("CRM ou senha inválidos");
+        }
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Erro no servidor");
+    }
+}
+
+</script>
+
+</body>
+</html>

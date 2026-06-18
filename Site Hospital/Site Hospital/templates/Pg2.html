@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhamento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Pg2.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <button class="seta">➜</button>
+    <h1 class="titulo">Atendimento</h1>
+</header>
+
+<main class="conteudo">
+
+    <h2 class="subtitulo">Acompanhamento do Atendimento</h2>
+
+    <section class="informacoes-paciente">
+
+        <div class="info">
+            <strong>CPF:</strong> {{ paciente.cpf }}
+        </div>
+
+        <div class="info">
+            <strong>Paciente:</strong> {{ paciente.nome }}
+        </div>
+
+        <div class="info">
+            <strong>Código:</strong> {{ paciente.codigo_atendimento }}
+        </div>
+
+        <div class="info">
+            <strong>Entrada:</strong> {{ paciente.data_entrada }}
+        </div>
+
+    </section>
+
+    <section class="timeline">
+
+        {% for e in etapas %}
+        <div class="cartao {{ e.status_etapa|lower }}">
+
+            <h3>{{ e.nome_etapa }}</h3>
+
+            <p>{{ e.descricao }}</p>
+
+            {% if e.medico %}
+            <div class="medico">
+                Registrado por: {{ e.medico }}
+            </div>
+            {% endif %}
+
+            <span>{{ e.horario }}</span>
+
+{% if e.medico_nome %}
+<p class="medico">
+    Registrado por: {{ e.medico_nome }}
+</p>
+{% endif %}
+
+        </div>
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<script>
+document.querySelector(".seta").addEventListener("click", () => {
+    history.back();
+});
+</script>
+
+</body>
+</html>

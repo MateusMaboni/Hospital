@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Médico</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel_medico.css') }}">
+</head>
+
+<body>
+
+<header class="cabecalho">
+
+    <button class="seta" onclick="history.back()">➜</button>
+
+    <h1 class="titulo">Painel Médico</h1>
+
+</header>
+
+<main class="conteudo">
+
+    <section class="painel">
+
+        <h2>Atualizar Atendimento</h2>
+
+        <input type="text" id="codigo" placeholder="Código do paciente">
+
+        <select id="etapaSelect">
+            <option value="">Selecione uma etapa</option>
+        </select>
+
+        <button type="button" class="btn-secundario" onclick="abrirCriarEtapa()">
+            + Criar nova etapa
+        </button>
+
+        <div id="criarEtapaBox" class="box-criar" style="display:none;">
+            <input type="text" id="novaEtapa" placeholder="Nome da nova etapa">
+            <button type="button" class="btn-principal" onclick="criarEtapa()">
+                Salvar etapa
+            </button>
+        </div>
+
+        <select id="status">
+            <option value="PENDENTE">PENDENTE</option>
+            <option value="ATUAL">ATUAL</option>
+            <option value="CONCLUIDO">CONCLUIDO</option>
+        </select>
+
+        <label class="label">🕒 Estimativa de conclusão</label>
+
+        <input type="time" id="estimativa">
+
+        <p class="texto-auto">
+            O horário acima representa a previsão de conclusão do atendimento.
+        </p>
+
+        <textarea id="descricao" placeholder="Descrição da etapa"></textarea>
+
+        <button class="btn-principal" onclick="salvar()">
+            Salvar Atualização
+        </button>
+
+        <hr>
+
+        <h2>Editar Atualização Existente</h2>
+
+        <input type="text" id="codigoBusca" placeholder="Código do paciente">
+
+        <button type="button" class="btn-secundario" onclick="buscarAndamentos()">
+            Buscar Atualizações
+        </button>
+
+        <select id="andamentoSelect">
+            <option value="">Selecione uma atualização</option>
+        </select>
+
+        <select id="editarStatus">
+            <option value="PENDENTE">PENDENTE</option>
+            <option value="ATUAL">ATUAL</option>
+            <option value="CONCLUIDO">CONCLUIDO</option>
+        </select>
+
+        <textarea id="editarDescricao" placeholder="Descrição da atualização"></textarea>
+
+        <button type="button" class="btn-principal" onclick="salvarEdicao()">
+            Salvar Edição
+        </button>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/painel_medico.js') }}"></script>
+
+</body>
+</html>
